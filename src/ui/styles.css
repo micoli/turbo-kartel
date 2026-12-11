@@ -143,8 +143,14 @@ kbd { background: #0006; border-radius: 4px; padding: 0 0.35em; font-size: 0.75r
 .touch-pad button { width: 4.2rem; height: 4.2rem; padding: 0; border-radius: 50%; background: #0008; font-size: 1.5rem; pointer-events: auto; touch-action: none; user-select: none; }
 
 @media (pointer: coarse) {
+  .item-slots { top: auto; bottom: 0.8rem; }
+  .item-slot { width: 3.8rem; height: 3.8rem; }
   .hud > .track-map { top: 4rem; bottom: auto; width: 8.5rem; height: 8.5rem; padding: 0.3rem; }
   .standings { display: none; }
+}
+
+@media (pointer: coarse) and (max-width: 44rem) {
+  .item-slots { bottom: 6rem; }
 }
 
 .debug-grid { height: 100%; display: grid; gap: 2px; grid-template-columns: 1fr 1fr; }
