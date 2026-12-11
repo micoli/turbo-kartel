@@ -75,6 +75,8 @@ export const fr = {
   } as Record<KartId, string>,
   stats: { topSpeed: 'Vitesse', acceleration: 'Accélération', turning: 'Maniabilité', weight: 'Poids' } as Record<keyof KartStats, string>,
   connectedPlayers: 'Joueurs connectés',
+  customise: 'Personnaliser',
+  lobbyTabs: { driver: 'Pilote', track: 'Circuit', players: 'Joueurs' },
   you: 'vous',
   host: 'hôte',
   waitingHost: "En attente de l'hôte…",

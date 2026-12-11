@@ -47,6 +47,7 @@ export const Home = ({ onCreate, onJoin }: Props) => {
       <div className="home-columns">
         <section className="panel">
           <LookPicker
+            collapsible
             look={look}
             onChange={(next) => {
               saveLook(next)

@@ -66,6 +66,8 @@ export const en: Messages = {
   karts: { sedan: 'Sedan', barrel: 'Barrel bike', icecream: 'Ice cream truck', trolley: 'Turbo trolley', limo: 'Limousine' },
   stats: { topSpeed: 'Speed', acceleration: 'Acceleration', turning: 'Handling', weight: 'Weight' },
   connectedPlayers: 'Players',
+  customise: 'Customise',
+  lobbyTabs: { driver: 'Driver', track: 'Track', players: 'Players' },
   you: 'you',
   host: 'host',
   waitingHost: 'Waiting for the host…',
