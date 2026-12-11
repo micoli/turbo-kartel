@@ -128,7 +128,7 @@ kbd { background: #0006; border-radius: 4px; padding: 0 0.35em; font-size: 0.75r
 .item-slot kbd { position: absolute; right: 2px; bottom: 2px; }
 .standings { position: absolute; top: 6rem; left: 0.8rem; margin: 0; padding: 0; list-style-position: inside; font-size: 0.85rem; }
 .standings li.own { color: var(--accent); font-weight: 700; }
-.hud > .track-map { position: absolute; right: 0.6rem; bottom: 0.6rem; width: min(16rem, 36cqw); height: min(15rem, 42cqh); padding: 0.5rem; background: #17122bb3; border: 1px solid var(--line); border-radius: 14px; }
+.hud > .track-map { position: absolute; top: 3.6rem; right: 0.6rem; width: min(10.5rem, 24cqw); height: min(10rem, 28cqh); }
 .notice { position: absolute; top: 5.5rem; left: 50%; translate: -50%; margin: 0; font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
 .notice.alert { top: 8rem; color: #ff7b6b; }
 .countdown { position: absolute; top: 30%; left: 50%; translate: -50%; font-size: 6rem; font-weight: 900; font-style: italic; color: var(--accent); text-shadow: 5px 5px 0 #e0453a; pointer-events: none; }
@@ -152,7 +152,7 @@ kbd { background: #0006; border-radius: 4px; padding: 0 0.35em; font-size: 0.75r
   .item-slots { top: auto; bottom: 1rem; }
   kbd { display: none; }
   .item-slot { width: 3.8rem; height: 3.8rem; }
-  .hud > .track-map { top: 4rem; bottom: auto; width: 8.5rem; height: 8.5rem; padding: 0.3rem; }
+  .hud > .track-map { width: 5.6rem; height: 5.6rem; }
   .standings { display: none; }
 }
 
