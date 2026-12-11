@@ -1,0 +1,69 @@
+import type { Look } from '../shared/core/roster'
+import type { Kart } from '../shared/drive/kart'
+import type { Action, Snapshot } from '../shared/race/types'
+import type { WorldSave } from '../shared/race/world'
+
+export interface Speaker {
+  id: string
+  volume: number
+}
+
+// Peers this one sends its voice to, and the voices it plays, by peer id.
+export interface VoiceRoute {
+  listeners: string[]
+  speakers: Record<string, Speaker>
+}
+
+// Who a player is when they ask for a place; the token proves a place already theirs.
+export interface Arrival {
+  name: string
+  token: string
+  look?: Look
+}
+
+export interface Seat {
+  id: string
+  name: string
+}
+
+// Everything the successor needs to take over as host.
+export interface Replica {
+  epoch: number
+  world: WorldSave
+  seats: [string, Seat][]
+  joined: number
+}
+
+export type Message =
+  | { type: 'host'; epoch: number }
+  | ({ type: 'join' } & Arrival)
+  | { type: 'full' }
+  | { type: 'replaced' }
+  | { type: 'kart'; race: number; kart: Kart }
+  | { type: 'action'; action: Action }
+  | { type: 'snapshot'; snapshot: Snapshot; successor: string | null }
+  | { type: 'replica'; packed: string }
+  | { type: 'voice'; route: VoiceRoute }
+
+export interface TransportHandlers {
+  message: (message: Message, from: string) => void
+  peerJoin: (peerId: string) => void
+  peerLeave: (peerId: string) => void
+}
+
+export interface MediaChannel {
+  addStream: (stream: MediaStream, peerId: string) => void
+  removeStream: (stream: MediaStream, peerId: string) => void
+  onStream: (handler: (stream: MediaStream, peerId: string) => void) => void
+}
+
+export interface Transport {
+  selfId: () => Promise<string>
+  listen: (handlers: TransportHandlers) => void
+  // Settles once the message is delivered, when the transport can tell.
+  send: (message: Message, target?: string) => void | Promise<void>
+  leave: () => void | Promise<void>
+  // Round trip time to a peer, in milliseconds.
+  ping?: (peerId: string) => Promise<number>
+  media?: MediaChannel
+}
