@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COUNTDOWN_SECONDS, MAX_RACERS } from '../core/config'
+import { COUNTDOWN_SECONDS, MAX_RACERS, NAME_LENGTH } from '../core/config'
 import { getTrack } from '../track/tracks'
 import { World } from './world'
 
@@ -76,6 +76,19 @@ describe('world', () => {
     }
     expect(tracks.size).toBe(4)
     expect(world.snapshotFor('a').phase).toBe('lobby')
+  })
+
+  it('renames a player in the lobby only', () => {
+    const world = lobby()
+    world.act('a', { kind: 'rename', name: '  Capo  ' })
+    expect(world.nameOf('a')).toBe('Capo')
+    world.act('a', { kind: 'rename', name: '   ' })
+    expect(world.nameOf('a')).toBe('Capo')
+    world.act('a', { kind: 'rename', name: 'x'.repeat(40) })
+    expect(world.nameOf('a')).toHaveLength(NAME_LENGTH)
+    racing(world)
+    world.act('a', { kind: 'rename', name: 'Late' })
+    expect(world.nameOf('a')).not.toBe('Late')
   })
 
   it('survives a copy to a successor', () => {

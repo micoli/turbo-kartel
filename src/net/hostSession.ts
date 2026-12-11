@@ -81,7 +81,7 @@ export class HostSession implements Session {
         const id = this.guests.get(from)
         if (!id) return
         if (message.type === 'kart') return this.world.report(id, message.race, message.kart)
-        if (message.type === 'action') this.world.act(id, message.action)
+        if (message.type === 'action') this.perform(id, message.action)
       },
     })
     if ('replica' in start) transport.send({ type: 'host', epoch: this.epoch })
@@ -105,7 +105,17 @@ export class HostSession implements Session {
   }
 
   act(action: Action): void {
-    this.world.act(this.selfId, action)
+    this.perform(this.selfId, action)
+  }
+
+  // A seat keeps the nickname it was last given, which a rejoin then finds again.
+  private perform(id: string, action: Action): void {
+    this.world.act(id, action)
+    if (action.kind !== 'rename') return
+    const name = this.world.nameOf(id)
+    this.seats.forEach((seat) => {
+      if (seat.id === id && name) seat.name = name
+    })
   }
 
   leave() {

@@ -80,6 +80,7 @@ export type Action =
   | { kind: 'use'; slot: number }
   | { kind: 'hit'; entity: number }
   | { kind: 'look'; look: Look }
+  | { kind: 'rename'; name: string }
   | { kind: 'vote'; track: TrackId }
   | { kind: 'voice'; enabled: boolean }
 

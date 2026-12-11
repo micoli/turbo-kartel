@@ -49,6 +49,18 @@ describe('sessions', () => {
     expect(guestState.current.snapshot?.members.map((member) => member.name)).toEqual(['Host', 'Guest'])
   })
 
+  it('shows a new nickname to everyone, and keeps it when the guest comes back', async () => {
+    const { hub, guest, hostState } = await twoPlayers()
+    guest.act({ kind: 'rename', name: 'Capo' })
+    await flush()
+    expect(hostState.current.snapshot?.members.map((member) => member.name)).toEqual(['Host', 'Capo'])
+    hub.disconnect('g')
+    await flush()
+    hub.reconnect('g')
+    await flush()
+    expect(hostState.current.snapshot?.members.map((member) => member.name)).toEqual(['Host', 'Capo'])
+  })
+
   it('starts the race for everyone', async () => {
     const { host, guestState } = await twoPlayers()
     host.controls!.start()

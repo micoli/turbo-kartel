@@ -1,9 +1,10 @@
 import { useI18n } from '../../i18n/language'
 import type { Session } from '../../net/session'
 import type { Snapshot } from '../../shared/race/types'
-import { saveLook } from '../common/storage'
+import { saveLook, savePlayerName } from '../common/storage'
 import { HostSettings } from './HostSettings'
 import { LookPicker } from './LookPicker'
+import { NameField } from './NameField'
 import { Roster } from './Roster'
 import { TrackVote } from './TrackVote'
 
@@ -21,6 +22,13 @@ export const Lobby = ({ session, snapshot }: Props) => {
     <div className="lobby">
       {self && (
         <section className="panel">
+          <NameField
+            name={self.name}
+            onRename={(name) => {
+              savePlayerName(name)
+              session.act({ kind: 'rename', name })
+            }}
+          />
           <LookPicker
             look={self.look}
             onChange={(look) => {

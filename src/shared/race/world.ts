@@ -24,6 +24,8 @@ export interface WorldSave {
   nextId: number
 }
 
+const cleanName = (name: unknown, fallback: string) => (typeof name === 'string' ? name.trim().slice(0, NAME_LENGTH) : '') || fallback
+
 const KART_FIELDS = ['x', 'y', 'z', 'heading', 'speed', 'vy', 'drift', 'charge', 'boost', 'spin', 'slow', 'shield', 'index'] as const
 
 // Karts come from other devices: a reply with a missing or absurd number is dropped.
@@ -54,6 +56,10 @@ export class World {
     return { selfId, hostId: this.host, phase, settings, members, race, grandPrix }
   }
 
+  nameOf(id: string): string | undefined {
+    return this.member(id)?.name
+  }
+
   has(id: string): boolean {
     return !!this.member(id)
   }
@@ -62,7 +68,7 @@ export class World {
     if (this.humans().length >= MAX_RACERS) return false
     this.state.members.push({
       id,
-      name: name.trim().slice(0, NAME_LENGTH) || 'Guest',
+      name: cleanName(name, 'Guest'),
       bot: false,
       look: sanitizeLook(look),
       connected: true,
@@ -159,6 +165,7 @@ export class World {
     if (action.kind === 'use') return this.use(id, action.slot)
     if (action.kind === 'hit') return this.consume(action.entity)
     if (action.kind === 'voice') member.voice = !!action.enabled
+    if (action.kind === 'rename' && this.state.phase === 'lobby') member.name = cleanName(action.name, member.name)
     if (action.kind === 'look' && this.state.phase === 'lobby') member.look = sanitizeLook(action.look, member.look)
     if (action.kind === 'vote' && this.state.phase === 'lobby' && TRACK_IDS.includes(action.track)) member.vote = action.track
     this.revision++
