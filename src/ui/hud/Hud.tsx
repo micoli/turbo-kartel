@@ -18,10 +18,11 @@ export const Hud = ({ snapshot, onLaunch }: Props) => {
   const race = snapshot.race
   if (!race) return null
   const entry = race.entries.find(({ id }) => id === snapshot.selfId)
-  const dots = race.entries.map(({ id, kart }) => ({
+  const dots = race.entries.map(({ id, kart, rank }) => ({
     id,
     x: kart.x,
     z: kart.z,
+    rank,
     color: snapshot.members.find((member) => member.id === id)?.look.color ?? '#fff',
     own: id === snapshot.selfId,
   }))
