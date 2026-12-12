@@ -6,7 +6,7 @@ Open-source 3D kart racing in the browser, set in a cartoon animal underworld. N
 
 - Up to 8 racers, free places filled by bots at three levels, so it can be played alone
 - Single race or Grand Prix over the four tracks
-- 8 drivers, 5 karts with different speed, acceleration, handling and weight, 10 colours
+- 11 drivers, 8 karts with different speed, acceleration, handling and weight, 10 colours
 - Drift to charge a mini-turbo, ramps, mud, ravines
 - Up to three items in hand, each launched with its own key: nitro, rotten fish, banana peel, bulletproof vest, police raid
 - Voice chat, French and English, keyboard, gamepad and touch screen

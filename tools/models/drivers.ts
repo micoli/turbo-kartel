@@ -127,4 +127,37 @@ const bear = () =>
     box(0, -0.4, HEAD + 0.1, 0.12, 0.02, 0.025, 'gold'),
   ])
 
-export const DRIVER_MODELS: Record<string, () => Part[]> = { raccoon, fox, crocodile, penguin, bulldog, cat, pigeon, bear }
+const rat = () =>
+  character('stone', 'pink', [
+    ball(0, 0, HEAD, 0.33, 'stone'),
+    rod(0, -0.4, HEAD - 0.08, 0.05, 0.3, 'stone', 'Y', 8, 0.15),
+    ball(0, -0.56, HEAD - 0.08, 0.05, 'pink'),
+    ...eyes(HEAD + 0.07, -0.27, 0.12),
+    ...[-0.27, 0.27].flatMap((x) => [ball(x, 0, HEAD + 0.3, 0.17, 'stone', 8), ball(x, -0.07, HEAD + 0.3, 0.1, 'pink', 8)]),
+    ...[-0.04, -0.1].flatMap((dz) => [box(-0.22, -0.47, HEAD + dz, 0.3, 0.012, 0.012, 'black'), box(0.22, -0.47, HEAD + dz, 0.3, 0.012, 0.012, 'black')]),
+    rod(0.12, -0.46, HEAD - 0.2, 0.012, 0.22, 'tan', 'X', 4),
+  ])
+
+const shark = () =>
+  character('grey', 'white', [
+    ball(0, 0, HEAD, 0.36, 'grey'),
+    box(0, -0.27, HEAD - 0.14, 0.44, 0.16, 0.2, 'white'),
+    box(0, -0.36, HEAD - 0.07, 0.38, 0.02, 0.04, 'black'),
+    ...[-0.13, -0.045, 0.045, 0.13].map((x) => cyl(x, -0.36, HEAD - 0.11, 0.025, 0.06, 'white', 3, 0.002)),
+    ...eyes(HEAD + 0.1, -0.29, 0.17),
+    box(0, 0.08, HEAD + 0.44, 0.06, 0.32, 0.3, 'grey', [1, 0.3]),
+    ...[-0.34, 0.34].flatMap((x) => [-0.02, 0.06].map((y) => box(x, y, HEAD - 0.03, 0.01, 0.025, 0.14, 'fur_dark'))),
+  ])
+
+const flamingo = () =>
+  character('pink', 'pink', [
+    cyl(0, 0, NECK, 0.1, 0.32, 'pink', 8, 0.08),
+    ball(0, 0, HEAD, 0.28, 'pink'),
+    rod(0, -0.36, HEAD - 0.05, 0.06, 0.22, 'white', 'Y', 8, 0.1),
+    ball(0, -0.48, HEAD - 0.08, 0.06, 'black', 8),
+    box(0, -0.25, HEAD + 0.07, 0.5, 0.04, 0.12, 'black'),
+    ...[-0.12, 0.12].map((x) => box(x, -0.275, HEAD + 0.07, 0.17, 0.02, 0.1, 'glow_pink')),
+    ...[-0.05, 0.05].map((x) => box(x, 0.06, HEAD + 0.3, 0.04, 0.1, 0.16, 'pink', [0.5, 0.5])),
+  ])
+
+export const DRIVER_MODELS: Record<string, () => Part[]> = { raccoon, fox, crocodile, penguin, bulldog, cat, pigeon, bear, rat, shark, flamingo }
