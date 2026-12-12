@@ -4,6 +4,7 @@ import type { Session, SessionState } from '../../net/session'
 import type { VoiceChat } from '../audio/voiceChat'
 import { loadAutoAccelerate, saveAutoAccelerate } from '../common/storage'
 import { Lobby } from '../lobby/Lobby'
+import { PreferencesTab } from '../lobby/PreferencesTab'
 import { TopMenu } from '../menu/TopMenu'
 import { RaceView } from '../hud/RaceView'
 import { useMicKey } from '../voice/useMicKey'
@@ -55,7 +56,20 @@ export const GameScreen = ({ session, voice, code, rejoin, active, shareable, on
         </div>
       )}
       {!fatal && !snapshot && <p className="message">{t.connecting}</p>}
-      {!fatal && snapshot?.phase === 'lobby' && <Lobby session={session} snapshot={snapshot} />}
+      {!fatal && snapshot?.phase === 'lobby' && (
+        <Lobby
+          session={session}
+          snapshot={snapshot}
+          preferences={
+            <PreferencesTab
+              voice={voice}
+              voiceChat={voiceChat}
+              autoAccelerate={autoAccelerate}
+              onToggleAutoAccelerate={toggleAutoAccelerate}
+            />
+          }
+        />
+      )}
       {!fatal && snapshot && snapshot.phase !== 'lobby' && (
         <RaceView session={session} snapshot={snapshot} active={active} autoAccelerate={autoAccelerate} />
       )}

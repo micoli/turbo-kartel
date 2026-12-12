@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useI18n } from '../../i18n/language'
 import type { Session } from '../../net/session'
 import type { Snapshot } from '../../shared/race/types'
@@ -13,9 +13,10 @@ import { TrackVote } from './TrackVote'
 interface Props {
   session: Session
   snapshot: Snapshot
+  preferences: ReactNode
 }
 
-export const Lobby = ({ session, snapshot }: Props) => {
+export const Lobby = ({ session, snapshot, preferences }: Props) => {
   const { t } = useI18n()
   const [tab, setTab] = useState<LobbyTab>('driver')
   const self = snapshot.members.find((member) => member.id === snapshot.selfId)
@@ -23,7 +24,12 @@ export const Lobby = ({ session, snapshot }: Props) => {
 
   return (
     <div className="lobby">
-      <section className="panel">
+      <section className="panel lobby-panel">
+        <header>
+          <span className="flag">🏁</span>
+          <span className="title">{t.lobbyTitle}</span>
+          <small className="tally">{t.playerTally(snapshot.members.length)}</small>
+        </header>
         <LobbyTabs tab={tab} onChange={setTab} />
         <div role="tabpanel" id={`lobby-panel-${tab}`} aria-labelledby={`lobby-tab-${tab}`} className="tab-panel">
           {tab === 'driver' && self && (
@@ -53,14 +59,17 @@ export const Lobby = ({ session, snapshot }: Props) => {
               )}
             </>
           )}
+          {tab === 'settings' && preferences}
         </div>
-        {hosting && session.controls ? (
-          <button className="primary" onClick={session.controls.start}>
-            {t.start}
-          </button>
-        ) : (
-          <p>{t.waitingHost}</p>
-        )}
+        <footer>
+          {hosting && session.controls ? (
+            <button className="primary start" onClick={session.controls.start}>
+              {t.start}
+            </button>
+          ) : (
+            <p className="waiting">{t.waitingHost}</p>
+          )}
+        </footer>
       </section>
     </div>
   )

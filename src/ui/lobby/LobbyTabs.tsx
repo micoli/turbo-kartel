@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react'
 import { useI18n } from '../../i18n/language'
 
-export const LOBBY_TABS = ['driver', 'track', 'players'] as const
+export const LOBBY_TABS = ['players', 'track', 'driver', 'settings'] as const
 export type LobbyTab = (typeof LOBBY_TABS)[number]
 
 interface Props {

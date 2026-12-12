@@ -75,7 +75,7 @@ export const TopMenu = ({ code, rejoin, voice, voiceChat, shareable, autoAcceler
           <MuteButton />
           <AutoAccelerateToggle enabled={autoAccelerate} onToggle={onToggleAutoAccelerate} />
           {voice && <VoiceToggle enabled={voiceChat.enabled} onToggle={voiceChat.toggle} />}
-          {voice && <VoiceModeSwitch mode={voiceChat.mode} onToggle={voiceChat.toggleMode} />}
+          {voice && voiceChat.enabled && <VoiceModeSwitch mode={voiceChat.mode} onToggle={voiceChat.toggleMode} />}
           {voice && voiceChat.enabled && <VoiceVolume voice={voice} />}
           {rejoin && <button onClick={show(setRejoining)}>🔑 {t.rejoinLink}</button>}
           <button onClick={show(setBinding)}>⌨️ {t.keybindings}</button>
