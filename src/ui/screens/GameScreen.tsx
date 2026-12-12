@@ -60,6 +60,7 @@ export const GameScreen = ({ session, voice, code, rejoin, active, shareable, on
         <Lobby
           session={session}
           snapshot={snapshot}
+          inviteCode={shareable ? code : undefined}
           preferences={
             <PreferencesTab
               voice={voice}

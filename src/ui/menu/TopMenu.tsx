@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/language'
 import type { VoiceChat } from '../audio/voiceChat'
-import { inviteUrl } from '../common/invite'
 import { KeybindingsDialog } from '../keys/KeybindingsDialog'
 import type { VoiceChatState } from '../voice/useVoiceChat'
 import { VoiceModeSwitch } from '../voice/VoiceModeSwitch'
@@ -13,6 +12,7 @@ import { InviteDialog } from './InviteDialog'
 import { LanguageSwitch } from './LanguageSwitch'
 import { MuteButton } from './MuteButton'
 import { RejoinDialog } from './RejoinDialog'
+import { useInvite } from './useInvite'
 
 interface Props {
   code: string
@@ -28,11 +28,10 @@ interface Props {
 export const TopMenu = ({ code, rejoin, voice, voiceChat, shareable, autoAccelerate, onToggleAutoAccelerate, onQuit }: Props) => {
   const { t } = useI18n()
   const [open, setOpen] = useState(false)
-  const [inviting, setInviting] = useState(false)
-  const [copied, setCopied] = useState(false)
   const [binding, setBinding] = useState(false)
   const [rejoining, setRejoining] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const invitation = useInvite(code)
 
   useEffect(() => {
     if (!open) return
@@ -51,12 +50,7 @@ export const TopMenu = ({ code, rejoin, voice, voiceChat, shareable, autoAcceler
 
   const invite = () => {
     setOpen(false)
-    setInviting(true)
-    setCopied(false)
-    navigator.clipboard?.writeText(inviteUrl(code)).then(
-      () => setCopied(true),
-      () => setCopied(false),
-    )
+    invitation.invite()
   }
 
   const show = (dialog: (open: boolean) => void) => () => {
@@ -90,7 +84,7 @@ export const TopMenu = ({ code, rejoin, voice, voiceChat, shareable, autoAcceler
       )}
       {rejoining && rejoin && <RejoinDialog url={rejoin} onClose={() => setRejoining(false)} />}
       {binding && <KeybindingsDialog onClose={() => setBinding(false)} />}
-      {inviting && <InviteDialog code={code} copied={copied} onClose={() => setInviting(false)} />}
+      {invitation.inviting && <InviteDialog code={code} copied={invitation.copied} onClose={invitation.close} />}
     </div>
   )
 }

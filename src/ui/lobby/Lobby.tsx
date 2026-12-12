@@ -4,6 +4,7 @@ import type { Session } from '../../net/session'
 import type { Snapshot } from '../../shared/race/types'
 import { saveLook, savePlayerName } from '../common/storage'
 import { HostSettings } from './HostSettings'
+import { LobbyInvite } from './LobbyInvite'
 import { LobbyTabs, type LobbyTab } from './LobbyTabs'
 import { LookPicker } from './LookPicker'
 import { NameField } from './NameField'
@@ -14,11 +15,12 @@ interface Props {
   session: Session
   snapshot: Snapshot
   preferences: ReactNode
+  inviteCode?: string
 }
 
-export const Lobby = ({ session, snapshot, preferences }: Props) => {
+export const Lobby = ({ session, snapshot, preferences, inviteCode }: Props) => {
   const { t } = useI18n()
-  const [tab, setTab] = useState<LobbyTab>('driver')
+  const [tab, setTab] = useState<LobbyTab>('players')
   const self = snapshot.members.find((member) => member.id === snapshot.selfId)
   const hosting = snapshot.hostId === snapshot.selfId
 
@@ -54,6 +56,7 @@ export const Lobby = ({ session, snapshot, preferences }: Props) => {
           {tab === 'players' && (
             <>
               <Roster snapshot={snapshot} />
+              {inviteCode && <LobbyInvite code={inviteCode} />}
               {hosting && session.controls && (
                 <HostSettings settings={snapshot.settings} onChange={session.controls.configure} />
               )}
