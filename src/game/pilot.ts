@@ -72,7 +72,7 @@ export class Pilot {
     this.sinceSend += dt
     if (this.sinceSend < SEND_SECONDS) return
     this.sinceSend = 0
-    this.session.sendKart(race.id, kart)
+    this.session.sendInput({ race: race.id, kart })
   }
 
   useItem(snapshot: Snapshot, clock: number, slot: number): boolean {

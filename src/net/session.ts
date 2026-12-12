@@ -1,11 +1,8 @@
-import type { Kart } from '../shared/drive/kart'
-import type { Action, Settings, Snapshot } from '../shared/race/types'
-import type { VoiceRoute } from './transport'
+import type { Session as LibSession, SessionState as LibSessionState } from '@micoli/p2p-game'
+import type { GameProtocol } from './protocol'
+import type { Settings } from '../shared/race/types'
 
-export interface SessionState {
-  snapshot: Snapshot | null
-  error: 'full' | 'hostAway' | 'hostLeft' | 'replaced' | null
-}
+export type SessionState = LibSessionState<GameProtocol['snapshot']>
 
 export interface HostControls {
   start: () => void
@@ -14,12 +11,6 @@ export interface HostControls {
   configure: (changes: Partial<Settings>) => void
 }
 
-export interface Session {
+export interface Session extends LibSession<GameProtocol> {
   controls?: HostControls
-  subscribe: (listener: (state: SessionState) => void) => () => void
-  subscribeVoice: (listener: (route: VoiceRoute) => void) => () => void
-  // Where this player's own kart is, as simulated by this browser.
-  sendKart: (race: number, kart: Kart) => void
-  act: (action: Action) => void
-  leave: () => void | Promise<void>
 }

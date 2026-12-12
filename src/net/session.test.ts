@@ -6,16 +6,19 @@ import type { SessionState } from './session'
 
 const ticks = vi.hoisted(() => new Set<() => void>())
 
-vi.mock('./ticker', () => ({
+vi.mock('@micoli/p2p-game/ticker', () => ({
   startTicker: (_: number, onTick: () => void) => {
     ticks.add(onTick)
     return () => ticks.delete(onTick)
   },
 }))
 
+// A bit over one tick of the host, so the send rate lets an update through at each one.
+const TICK_MS = 34
+
 const flush = async () => {
   for (let i = 0; i < 4; i++) {
-    await vi.advanceTimersByTimeAsync(1)
+    await vi.advanceTimersByTimeAsync(TICK_MS)
     ticks.forEach((tick) => tick())
   }
   await vi.advanceTimersByTimeAsync(1)
