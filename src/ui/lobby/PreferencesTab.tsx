@@ -6,6 +6,7 @@ import { useKeyCapture } from '../keys/useKeyCapture'
 import { AutoAccelerateToggle } from '../menu/AutoAccelerateToggle'
 import { LanguageSwitch } from '../menu/LanguageSwitch'
 import { MuteButton } from '../menu/MuteButton'
+import { NetDebugToggle } from '../menu/NetDebugToggle'
 import type { VoiceChatState } from '../voice/useVoiceChat'
 import { VoiceModeSwitch } from '../voice/VoiceModeSwitch'
 import { VoiceToggle } from '../voice/VoiceToggle'
@@ -35,6 +36,7 @@ export const PreferencesTab = ({ voice, voiceChat, autoAccelerate, onToggleAutoA
           <MuteButton />
         </div>
         <AutoAccelerateToggle enabled={autoAccelerate} onToggle={onToggleAutoAccelerate} />
+        <NetDebugToggle />
       </section>
       {voice && (
         <section>

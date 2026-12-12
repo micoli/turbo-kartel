@@ -131,6 +131,8 @@ kbd { background: #0006; border-radius: 4px; padding: 0 0.35em; font-size: 0.75r
 .hud > .track-map { position: absolute; top: 3.6rem; right: 0.6rem; width: min(10.5rem, 24cqw); height: min(10rem, 28cqh); }
 .notice { position: absolute; top: 5.5rem; left: 50%; translate: -50%; margin: 0; font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
 .notice.alert { top: 8rem; color: #ff7b6b; }
+.notice.resume { top: 7rem; display: grid; gap: 0.5rem; justify-items: center; white-space: normal; text-align: center; width: min(26rem, 94%); }
+.notice.resume p { margin: 0; }
 .countdown { position: absolute; top: 30%; left: 50%; translate: -50%; font-size: 6rem; font-weight: 900; font-style: italic; color: var(--accent); text-shadow: 5px 5px 0 #e0453a; pointer-events: none; }
 .results { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: min(26rem, 94%); max-height: 90%; overflow: auto; }
 .results h2 { margin-top: 0; }
