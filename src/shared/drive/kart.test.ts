@@ -34,6 +34,22 @@ describe('kart', () => {
     expect(kart.boost).toBeGreaterThan(0)
   })
 
+  it('gets a boost from driving over a pad', () => {
+    const pad = track.pads[0]
+    const kart = createKart(track, pad.s - 8, pad.lateral)
+    kart.speed = 20
+    drive(kart, { throttle: true }, 0.5)
+    expect(kart.boost).toBeGreaterThan(0)
+  })
+
+  it('gets no boost from driving beside a pad', () => {
+    const pad = track.pads[1]
+    const kart = createKart(track, pad.s - 8, -pad.lateral)
+    kart.speed = 20
+    drive(kart, { throttle: true }, 0.5)
+    expect(kart.boost).toBe(0)
+  })
+
   it('is held back by walls', () => {
     const kart = createKart(track, 0)
     kart.heading += Math.PI / 2

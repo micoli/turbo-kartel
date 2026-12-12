@@ -61,6 +61,10 @@ A held slide through a corner that charges a mini-turbo.
 **Mini-turbo**:
 The short burst of speed released at the end of a long enough drift.
 
+**Boost pad**:
+A chevron strip on the road that gives a short burst of speed to the racer driving over it.
+_Avoid_: Dash panel, speed strip
+
 **Item**:
 A one-use advantage or attack: turbo, projectile, trap, shield or lightning.
 _Avoid_: Power-up, weapon, bonus

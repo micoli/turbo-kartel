@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { edgeOf, locate, pointAt, type Track } from '../shared/track/track'
+import { edgeOf, locate, PAD_LENGTH, PAD_WIDTH, pointAt, type Track } from '../shared/track/track'
 import { model } from './assets'
 
 const SCENERY_SPACING = 18
@@ -138,6 +138,14 @@ const furniture = (track: Track) => {
     ramp.scale.x = track.def.width
     return ramp
   })
+  const chevrons = new THREE.MeshBasicMaterial({ map: arrows(), transparent: true })
+  const pads = track.pads.map(({ s, lateral }) => {
+    const { x, y, z, heading } = pointAt(track, s, lateral)
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(PAD_WIDTH, PAD_LENGTH), chevrons)
+    pad.rotation.set(-Math.PI / 2, 0, heading, 'XYZ')
+    pad.position.set(x, y + 0.07, z)
+    return pad
+  })
   const mud = track.mud.map(({ x, z, radius }) => {
     const puddle = new THREE.Mesh(new THREE.CircleGeometry(radius, 14), new THREE.MeshLambertMaterial({ color: '#3d2c18' }))
     puddle.rotation.x = -Math.PI / 2
@@ -148,7 +156,34 @@ const furniture = (track: Track) => {
   const startLine = new THREE.Mesh(new THREE.PlaneGeometry(track.def.width, 2), new THREE.MeshLambertMaterial({ map: chequered() }))
   startLine.rotation.set(-Math.PI / 2, 0, line.heading, 'XYZ')
   startLine.position.set(line.x, line.y + 0.07, line.z)
-  return [arch, startLine, ...ramps, ...mud]
+  return [arch, startLine, ...ramps, ...pads, ...mud]
+}
+
+// The top of the texture lies towards the back of the pad, so the chevrons point down it.
+const arrows = () => {
+  const canvas = document.createElement('canvas')
+  canvas.width = 64
+  canvas.height = 96
+  const context = canvas.getContext('2d')!
+  context.fillStyle = '#1a1230d0'
+  context.fillRect(0, 0, 64, 96)
+  context.strokeStyle = '#ffc83d'
+  context.lineWidth = 9
+  context.lineJoin = 'round'
+  context.lineCap = 'round'
+  for (const top of [10, 40, 70]) {
+    context.beginPath()
+    context.moveTo(10, top)
+    context.lineTo(32, top + 16)
+    context.lineTo(54, top)
+    context.stroke()
+  }
+  context.strokeStyle = '#ff6b4a'
+  context.lineWidth = 4
+  context.strokeRect(2, 2, 60, 92)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  return texture
 }
 
 const chequered = () => {

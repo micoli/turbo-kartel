@@ -19,6 +19,8 @@ export interface TrackDef {
   // Positions along the lap, from 0 to 1.
   boxes: readonly number[]
   ramps: readonly number[]
+  // Position along the lap, offset across the road from -1 to 1.
+  pads: readonly (readonly [number, number])[]
   // Position along the lap, offset across the road from -1 to 1, radius in metres.
   mud: readonly (readonly [number, number, number])[]
   theme: TrackTheme
@@ -45,6 +47,11 @@ export interface Mud {
   radius: number
 }
 
+export interface Pad {
+  s: number
+  lateral: number
+}
+
 export interface Track {
   def: TrackDef
   samples: Sample[]
@@ -52,6 +59,7 @@ export interface Track {
   length: number
   boxes: Spot[]
   ramps: number[]
+  pads: Pad[]
   mud: Mud[]
 }
 
@@ -73,6 +81,8 @@ const SHOULDER = 6
 const BOXES_PER_ROW = 4
 const SEARCH = 12
 const LOST_DISTANCE = 40
+export const PAD_WIDTH = 5
+export const PAD_LENGTH = 6
 
 export const edgeOf = (track: Track) => track.def.width / 2 + SHOULDER
 
@@ -120,7 +130,10 @@ export const buildTrack = (def: TrackDef): Track => {
     const norm = Math.hypot(dx, dz)
     return { x, y, z, dx: dx / norm, dz: dz / norm }
   })
-  const track: Track = { def, samples, step, length, boxes: [], ramps: def.ramps.map((t) => t * length), mud: [] }
+  const track: Track = { def, samples, step, length, boxes: [], ramps: def.ramps.map((t) => t * length),
+    pads: def.pads.map(([t, offset]) => ({ s: t * length, lateral: offset * (def.width / 2 - PAD_WIDTH / 2) })),
+    mud: [],
+  }
   const half = def.width / 2
   track.boxes = def.boxes.flatMap((t) =>
     Array.from({ length: BOXES_PER_ROW }, (_, i) => {

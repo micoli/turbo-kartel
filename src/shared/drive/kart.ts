@@ -1,5 +1,5 @@
 import type { KartStats } from '../core/roster'
-import { edgeOf, locate, pointAt, type Track } from '../track/track'
+import { edgeOf, locate, PAD_WIDTH, pointAt, type Location, type Track } from '../track/track'
 
 export interface Kart {
   x: number
@@ -39,6 +39,7 @@ const FRICTION = 9
 const GRAVITY = 30
 const JUMP_SPEED = 9
 const DRIFT_SPEED = 14
+export const PAD_SECONDS = 0.9
 export const MINI_TURBO_CHARGE = 0.9
 export const SUPER_TURBO_CHARGE = 2
 
@@ -70,6 +71,11 @@ const updateDrift = (kart: Kart, controls: Controls, dt: number) => {
   if (!controls.drift || kart.speed < DRIFT_SPEED * 0.7) return releaseDrift(kart)
   kart.charge += dt * (1 + 0.5 * Math.max(0, controls.steer * kart.drift))
 }
+
+const crossed = (before: Location, after: Location, s: number) => before.s < s && after.s >= s && after.s - before.s < 10
+
+const onPad = (track: Track, before: Location, after: Location) =>
+  track.pads.some((pad) => crossed(before, after, pad.s) && Math.abs(after.lateral - pad.lateral) < PAD_WIDTH / 2 + 0.5)
 
 const onMud = (track: Track, kart: Kart) => track.mud.some(({ x, z, radius }) => Math.hypot(kart.x - x, kart.z - z) < radius)
 
@@ -120,7 +126,9 @@ export const stepKart = (kart: Kart, controls: Controls, stats: KartStats, track
     kart.charge = 0
   }
 
-  const jumped = track.ramps.some((ramp) => before.s < ramp && after.s >= ramp && after.s - before.s < 10)
+  if (!kart.airborne && onPad(track, before, after)) kart.boost = Math.max(kart.boost, PAD_SECONDS)
+
+  const jumped = track.ramps.some((ramp) => crossed(before, after, ramp))
   if (jumped && !kart.airborne && kart.speed > 15 && Math.abs(after.lateral) < track.def.width / 2) {
     kart.airborne = true
     kart.vy = JUMP_SPEED
